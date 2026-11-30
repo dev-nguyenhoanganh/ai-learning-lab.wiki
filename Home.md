@@ -6,6 +6,27 @@ Wiki này tổng hợp các bài học trong quá trình ôn thi **Claude Certif
 
 ## Danh sách bài học
 
+### Module 1: MSO Foundations (#49)
+
+> Before you write a line of code against Claude, it helps to know what the words mean.
+
+Module mở đầu khóa Developer: nền tảng về model và kỹ thuật mà các module sau mặc định là bạn đã có.
+
+**1. Orientation** ([#50](https://github.com/dev-nguyenhoanganh/ai-learning-lab/issues/50)). Sau module này, bạn có thể:
+
+1. Giải thích **token**, **context window** như một ngân sách cố định, vì sao **sampling** làm output thay đổi, và **non-determinism** ảnh hưởng thế nào tới testing và eval.
+2. Mô tả **Claude model family** và các capability tier; phân biệt **chọn model** với **bật reasoning mode**.
+3. Chọn giữa **zero-shot, one-shot, multi-shot** prompting và cân trade-off chi phí/chất lượng của ví dụ.
+4. Mô tả cách truy cập Claude: **SDK vs raw REST**, **synchronous vs streaming**, và pattern **asynchronous** cho khối lượng lớn.
+
+| Bài | Issue | Trạng thái |
+|---|---|---|
+| 2. How LLMs Behave → [LLM Fundamentals](LLM-Fundamentals) (đã gộp) | [#51](https://github.com/dev-nguyenhoanganh/ai-learning-lab/issues/51) | Đang học |
+| 3. [Models & Reasoning](Models-and-Reasoning) | [#52](https://github.com/dev-nguyenhoanganh/ai-learning-lab/issues/52) | Đang học |
+| 4. [Prompting Modes](Prompting-Modes) | [#53](https://github.com/dev-nguyenhoanganh/ai-learning-lab/issues/53) | Đang học |
+| 5. [Technical Substrate](Technical-Substrate) | [#54](https://github.com/dev-nguyenhoanganh/ai-learning-lab/issues/54) | Đang học |
+| 6. Module Wrap-up | [#55](https://github.com/dev-nguyenhoanganh/ai-learning-lab/issues/55) | TBD |
+
 ### Nền tảng (D5. Model Selection and Optimization, #1)
 
 | Bài | Issue | Trạng thái |

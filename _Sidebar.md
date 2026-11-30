@@ -1,5 +1,11 @@
 **[Home](Home)**
 
+**Module 1: MSO Foundations**
+- [How LLMs Behave → LLM Fundamentals](LLM-Fundamentals)
+- [Models & Reasoning](Models-and-Reasoning)
+- [Prompting Modes](Prompting-Modes)
+- [Technical Substrate](Technical-Substrate)
+
 **Nền tảng**
 - [LLM Fundamentals](LLM-Fundamentals)
 
