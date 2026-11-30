@@ -1,9 +1,3 @@
-# LLM Fundamentals
-
-> Issue: [#2 LLM Fundamentals](https://github.com/dev-nguyenhoanganh/ai-learning-lab/issues/2) · Thuộc: D5. Model Selection and Optimization ([#1](https://github.com/dev-nguyenhoanganh/ai-learning-lab/issues/1))
->
-> Trang này cũng là bài **2. How LLMs Behave** của Module 1: MSO Foundations: issue [#51](https://github.com/dev-nguyenhoanganh/ai-learning-lab/issues/51), thuộc [#49](https://github.com/dev-nguyenhoanganh/ai-learning-lab/issues/49). Knowledge note tương ứng: `knowledge-base/fundamentals/tokens-and-context-window.md`, `knowledge-base/fundamentals/sampling-and-non-determinism.md`.
-
 ## Mục tiêu
 
 Sau bài này, bạn có thể:
