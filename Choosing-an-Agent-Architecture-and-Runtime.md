@@ -175,7 +175,7 @@ Chạy **cùng một task** nhiều lần để có nhiều kết quả, sau đ�
 
 <img width="426" height="280" alt="Voting" src="https://github.com/user-attachments/assets/2fef4110-663f-424a-b72b-482280e924b2" />
 
-Hệ thống chạy cùng một tác vụ đánh giá 5 lần rồi tổng hợp kết quả để có nhận định đáng tin hơn. Ý tưởng tương tự brainstorm nhóm. Voting tận dụng chính tính non-determinism của LLM (xem [LLM Fundamentals](LLM-Fundamentals)).
+Hệ thống chạy cùng một tác vụ đánh giá 5 lần rồi tổng hợp kết quả để có nhận định đáng tin hơn. Ý tưởng tương tự brainstorm nhóm. Voting tận dụng chính tính non-determinism của LLM (xem [1.2 How LLMs Behave](1.2-How-LLMs-Behave)).
 
 </details>
 

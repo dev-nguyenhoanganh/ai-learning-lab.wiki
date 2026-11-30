@@ -91,7 +91,7 @@ Liên hệ đã biết: khi một run vượt `maxTurns`, bạn có thể lưu `
 | Dùng cho | Trạng thái làm việc hiện tại: lịch sử hội thoại, kết quả tool | Kiến thức cần giữ lâu dài: quy ước dự án, quyết định, tiến độ |
 | Giới hạn | Số token tối đa của model | Dung lượng file, và phần được nạp vẫn tính vào context |
 
-Nhắc lại từ [LLM Fundamentals](LLM-Fundamentals#4-context-window): model không có trí nhớ giữa các request. Mọi thứ "nhớ được" đều phải nằm trong context của request hiện tại. Memory file chỉ là cách **lưu bên ngoài, rồi nạp lại** những gì cần giữ qua nhiều session.
+Nhắc lại từ [1.2 How LLMs Behave](1.2-How-LLMs-Behave#3-context-window-một-ngân-sách-cố-định): model không có trí nhớ giữa các request. Mọi thứ "nhớ được" đều phải nằm trong context của request hiện tại. Memory file chỉ là cách **lưu bên ngoài, rồi nạp lại** những gì cần giữ qua nhiều session.
 
 Ví dụ quen thuộc: `CLAUDE.md` trong Claude Code là một memory file. Nó được nạp vào context ở đầu mỗi session, nên quy ước dự án không bị mất khi session kết thúc. Ví dụ về Research của Anthropic ở [Agent Architecture](Agent-Architecture#ví-dụ-thực-tế-tính-năng-research-của-anthropic) cũng lưu kế hoạch vào memory, vì context có thể bị cắt khi vượt giới hạn.
 
