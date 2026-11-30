@@ -1,20 +1,23 @@
 **[Home](Home)**
 
-**Module 1: MSO Foundations**
-- [How LLMs Behave → LLM Fundamentals](LLM-Fundamentals)
-- [Models & Reasoning](Models-and-Reasoning)
-- [Prompting Modes](Prompting-Modes)
-- [Technical Substrate](Technical-Substrate)
+**[Module 1: MSO Foundations](Module-1-MSO-Foundations)**
+- [1.2 How LLMs Behave](1.2-How-LLMs-Behave)
+- [1.3 Models & Reasoning](1.3-Models-and-Reasoning)
+- [1.4 Prompting Modes](1.4-Prompting-Modes)
+- [1.5 Technical Substrate](1.5-Technical-Substrate)
 
-**Nền tảng**
-- [LLM Fundamentals](LLM-Fundamentals)
+**[Module 2: Production-Grade Prompting, Agents & Tool Use](Module-2-Production-Grade-Prompting-Agents-and-Tool-Use)**
+- [2.2 Prompting Craft](2.2-Prompting-Craft)
+- [2.3 Extended Thinking](2.3-Extended-Thinking)
 
-**D1. Agents and Workflows**
+**Module 3: Claude Code, MCP & Integration**
+
+**Module 4: Production Engineering, Evals & Security**
+
+**Module 5: Accelerators & IP Contribution**
+
+**Chưa xếp module**
 - [Agent Architecture](Agent-Architecture)
 - [Agent Construction with Claude](Agent-Construction-with-Claude)
 - [Agent Patterns and Frameworks](Agent-Patterns-and-Frameworks)
-- [1.1. Choosing an Agent Architecture and Runtime](Choosing-an-Agent-Architecture-and-Runtime)
-
-**Prompting Craft**
-- [System Prompts, XML, Few-shot, and Output Constraints](System-Prompts-XML-Few-shot-and-Output-Constraints)
-- [Extended Thinking](Extended-Thinking)
+- [Choosing an Agent Architecture and Runtime](Choosing-an-Agent-Architecture-and-Runtime)
