@@ -1,6 +1,8 @@
+> [!NOTE]
 > Learn the model fundamentals and technical foundations the rest of the Developer Foundations course builds on.
+> Before you write a line of code against Claude, it helps to know what the words mean. 
 
-Before you write a line of code against Claude, it helps to know what the words mean. Module mở đầu này giới thiệu nền tảng về model và kỹ thuật mà các module sau mặc định là bạn đã có.
+Module mở đầu này giới thiệu nền tảng về model và kỹ thuật mà các module sau mặc định là bạn đã có.
 
 ## 1.1 Orientation
 
