@@ -13,7 +13,8 @@ Sau module này, bạn có thể:
 3. Chọn giữa **zero-shot, one-shot, multi-shot** prompting và cân nhắc trade-off chi phí/chất lượng khi thêm ví dụ.
 4. Mô tả cách developer truy cập Claude: **SDK vs raw REST**, **synchronous vs streaming**, và các pattern **asynchronous** cho khối lượng lớn.
 
-> Ghi chú khóa học: nội dung mang tính giáo dục; sản phẩm thay đổi nhanh, luôn đối chiếu lại với tài liệu chính thức của Anthropic.
+> [!WARNING]
+> Nội dung mang tính giáo dục; sản phẩm thay đổi nhanh, luôn đối chiếu lại với tài liệu chính thức của Anthropic.
 
 ## Bài học
 
