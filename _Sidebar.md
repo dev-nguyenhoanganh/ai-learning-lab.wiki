@@ -9,6 +9,7 @@
 **[Module 2: Production-Grade Prompting, Agents & Tool Use](Module-2-Production-Grade-Prompting-Agents-and-Tool-Use)**
 - [2.2 Prompting Craft](2.2-Prompting-Craft)
 - [2.3 Extended Thinking](2.3-Extended-Thinking)
+- [2.4 Tool-use and Schema Design](2.4-Tool-use-and-Schema-Design)
 
 **Module 3: Claude Code, MCP & Integration**
 

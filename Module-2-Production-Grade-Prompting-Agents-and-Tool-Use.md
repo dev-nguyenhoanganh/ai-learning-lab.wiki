@@ -40,7 +40,7 @@ Sau module này, bạn có thể:
 | 2.1 Orientation | (phần trên) | [#60](https://github.com/dev-nguyenhoanganh/ai-learning-lab/issues/60) | Đã học |
 | [2.2 Prompting Craft](2.2-Prompting-Craft) | 1 | [#40](https://github.com/dev-nguyenhoanganh/ai-learning-lab/issues/40) | Đã học |
 | [2.3 Extended Thinking](2.3-Extended-Thinking) | 2 | [#41](https://github.com/dev-nguyenhoanganh/ai-learning-lab/issues/41) | Đang học |
-| 2.4 Tool-use and Schema Design | 3 | [#61](https://github.com/dev-nguyenhoanganh/ai-learning-lab/issues/61) | TBD |
+| [2.4 Tool-use and Schema Design](2.4-Tool-use-and-Schema-Design) | 3 | [#61](https://github.com/dev-nguyenhoanganh/ai-learning-lab/issues/61) | Đang học |
 | 2.5 Streaming Responses | 4 | [#62](https://github.com/dev-nguyenhoanganh/ai-learning-lab/issues/62) | TBD |
 | 2.6 Context Engineering | 5 | [#63](https://github.com/dev-nguyenhoanganh/ai-learning-lab/issues/63) | TBD |
 | 2.7 Agent Construction | 6 | [#64](https://github.com/dev-nguyenhoanganh/ai-learning-lab/issues/64) | TBD |
