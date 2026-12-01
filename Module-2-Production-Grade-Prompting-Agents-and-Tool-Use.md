@@ -1,6 +1,8 @@
-> Build your first production integration on Claude, with reliable prompts, tools, context management, and agent loops.
+> [!Note]
+> Build your first production integration on Claude, with reliable prompts, tools, context management, and agent loops. <br/>
+> Writing code that uses Claude is different from using Claude to write code. 
 
-Writing code that uses Claude is different from using Claude to write code. Module này đi từ việc dùng Claude tương tác (gõ prompt, đọc, chỉnh) sang **tích hợp Claude bằng code**: tool schema, context management, agent loop, xử lý output tin cậy và deploy production. Mỗi bài nhắm một failure mode hay bị bỏ qua lúc dev nhưng tốn nhiều công sửa về sau.
+Module này đi từ việc dùng Claude tương tác (gõ prompt, đọc, chỉnh) sang **tích hợp Claude bằng code**: tool schema, context management, agent loop, xử lý output tin cậy và deploy production. Mỗi bài nhắm một failure mode hay bị bỏ qua lúc dev nhưng tốn nhiều công sửa về sau.
 
 ## 2.1 Orientation
 
