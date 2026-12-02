@@ -11,6 +11,7 @@
 - [2.3 Extended Thinking](2.3-Extended-Thinking)
 - [2.4 Tool-use and Schema Design](2.4-Tool-use-and-Schema-Design)
 - [2.5 Streaming Responses](2.5-Streaming-Responses)
+- [2.6 Context Engineering](2.6-Context-Engineering)
 
 **Module 3: Claude Code, MCP & Integration**
 

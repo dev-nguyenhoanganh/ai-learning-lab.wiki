@@ -28,7 +28,8 @@ Build your first production integration on Claude, with reliable prompts, tools,
 | [2.3 Extended Thinking](2.3-Extended-Thinking) | [#41](https://github.com/dev-nguyenhoanganh/ai-learning-lab/issues/41) | Đang học |
 | [2.4 Tool-use and Schema Design](2.4-Tool-use-and-Schema-Design) | [#61](https://github.com/dev-nguyenhoanganh/ai-learning-lab/issues/61) | Đang học |
 | [2.5 Streaming Responses](2.5-Streaming-Responses) | [#62](https://github.com/dev-nguyenhoanganh/ai-learning-lab/issues/62) | Đang học |
-| 2.6 – 2.11 | [#63](https://github.com/dev-nguyenhoanganh/ai-learning-lab/issues/63) – [#68](https://github.com/dev-nguyenhoanganh/ai-learning-lab/issues/68) | TBD |
+| [2.6 Context Engineering](2.6-Context-Engineering) | [#63](https://github.com/dev-nguyenhoanganh/ai-learning-lab/issues/63) | Đang học |
+| 2.7 – 2.11 | [#64](https://github.com/dev-nguyenhoanganh/ai-learning-lab/issues/64) – [#68](https://github.com/dev-nguyenhoanganh/ai-learning-lab/issues/68) | TBD |
 
 ### Module 3: Claude Code, MCP & Integration
 
