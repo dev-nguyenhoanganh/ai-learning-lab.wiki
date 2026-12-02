@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1010 740" width="1010" height="740" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <title>Luồng SSE của một request streaming có extended thinking</title>
+  <defs>
+    <marker id="toClient" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+    <style>
+      .ev { font-family: Consolas, Menlo, monospace; font-size: 11.5px; }
+      .st { font-family: Consolas, Menlo, monospace; font-size: 11.5px; fill: #1e293b; }
+      .phase { font-size: 12px; font-weight: 600; fill: #334155; }
+      .phase2 { font-size: 11px; fill: #64748b; }
+      .note { font-size: 12px; fill: #334155; }
+    </style>
+  </defs>
+
+  <rect width="1010" height="740" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="20" y="32" font-size="18" font-weight="700" fill="#0f172a">Streaming + extended thinking: các SSE event theo thứ tự</text>
+  <text x="20" y="54" font-size="12.5" fill="#475569">Ví dụ thật: claude-haiku-5-5 · effort high · thinking adaptive + display summarized · bài toán xếp 6 người vào 6 ghế</text>
+
+  <!-- Lane headers -->
+  <rect x="135" y="70" width="130" height="28" rx="6" fill="#e2e8f0"/>
+  <text x="200" y="89" font-size="12.5" font-weight="600" text-anchor="middle" fill="#0f172a">Client (code của bạn)</text>
+  <rect x="455" y="70" width="130" height="28" rx="6" fill="#e2e8f0"/>
+  <text x="520" y="89" font-size="12.5" font-weight="600" text-anchor="middle" fill="#0f172a">Claude API</text>
+  <rect x="600" y="70" width="390" height="28" rx="6" fill="#e2e8f0"/>
+  <text x="795" y="89" font-size="12.5" font-weight="600" text-anchor="middle" fill="#0f172a">Message được dựng dần ở client (state)</text>
+
+  <!-- Phase bands -->
+  <rect x="15" y="145" width="980" height="58" rx="6" fill="#f1f5f9"/>
+  <rect x="15" y="208" width="980" height="200" rx="6" fill="#f5f3ff"/>
+  <rect x="15" y="413" width="980" height="120" rx="6" fill="#ecfdf5"/>
+  <rect x="15" y="538" width="980" height="92" rx="6" fill="#f1f5f9"/>
+
+  <text x="26" y="166" class="phase">① Mở message</text>
+  <text x="26" y="229" class="phase">② Block 0</text>
+  <text x="26" y="245" class="phase2">thinking</text>
+  <text x="26" y="434" class="phase">③ Block 1</text>
+  <text x="26" y="450" class="phase2">text (câu trả lời)</text>
+  <text x="26" y="559" class="phase">④ Kết thúc</text>
+  <text x="26" y="575" class="phase2">message-level</text>
+
+  <!-- Lifelines -->
+  <line x1="200" y1="98" x2="200" y2="640" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <line x1="520" y1="98" x2="520" y2="640" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+  <!-- 0. Request -->
+  <text x="360" y="119" class="ev" text-anchor="middle" fill="#0f172a">POST /v1/messages · "stream": true</text>
+  <line x1="205" y1="127" x2="514" y2="127" stroke="#0f172a" stroke-width="1.8" marker-end="url(#toClient)"/>
+  <text x="610" y="131" class="st">HTTP 200 · text/event-stream (kết nối giữ mở)</text>
+
+  <!-- 1. message_start -->
+  <text x="360" y="172" class="ev" text-anchor="middle" fill="#475569">message_start</text>
+  <line x1="515" y1="180" x2="206" y2="180" stroke="#475569" stroke-width="1.8" marker-end="url(#toClient)"/>
+  <text x="610" y="170" class="st">{ id, model, content: [], stop_reason: null,</text>
+  <text x="610" y="186" class="st">  usage: { input_tokens: 236, output_tokens: 2 } }</text>
+
+  <!-- 2. thinking block -->
+  <text x="360" y="232" class="ev" text-anchor="middle" fill="#7c3aed">content_block_start · index 0 · thinking</text>
+  <line x1="515" y1="240" x2="206" y2="240" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#toClient)"/>
+  <text x="610" y="244" class="st">content[0] = { thinking: "", signature: "" }</text>
+
+  <text x="360" y="272" class="ev" text-anchor="middle" fill="#94a3b8">ping</text>
+  <line x1="515" y1="280" x2="206" y2="280" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#toClient)"/>
+  <text x="610" y="284" class="st" fill="#64748b">(không đổi state, chỉ là heartbeat)</text>
+
+  <text x="360" y="312" class="ev" text-anchor="middle" fill="#7c3aed">content_block_delta · thinking_delta × N</text>
+  <line x1="515" y1="320" x2="206" y2="320" stroke="#7c3aed" stroke-width="3" marker-end="url(#toClient)"/>
+  <text x="610" y="324" class="st">content[0].thinking += "I'm working through…"</text>
+
+  <text x="360" y="352" class="ev" text-anchor="middle" fill="#7c3aed">content_block_delta · signature_delta × 1</text>
+  <line x1="515" y1="360" x2="206" y2="360" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#toClient)"/>
+  <text x="610" y="364" class="st">content[0].signature = "CAQSzBIK…" (đúng 1 lần)</text>
+
+  <text x="360" y="390" class="ev" text-anchor="middle" fill="#7c3aed">content_block_stop · index 0</text>
+  <line x1="515" y1="398" x2="206" y2="398" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#toClient)"/>
+  <text x="610" y="402" class="st">block 0 xong → giữ nguyên để gửi lại (carry-back)</text>
+
+  <!-- 3. text block -->
+  <text x="360" y="437" class="ev" text-anchor="middle" fill="#059669">content_block_start · index 1 · text</text>
+  <line x1="515" y1="445" x2="206" y2="445" stroke="#059669" stroke-width="1.8" marker-end="url(#toClient)"/>
+  <text x="610" y="449" class="st">content[1] = { type: "text", text: "" }</text>
+
+  <text x="360" y="477" class="ev" text-anchor="middle" fill="#059669">content_block_delta · text_delta × N</text>
+  <line x1="515" y1="485" x2="206" y2="485" stroke="#059669" stroke-width="3" marker-end="url(#toClient)"/>
+  <text x="610" y="489" class="st">content[1].text += "**Working…" … "FEAD"</text>
+
+  <text x="360" y="515" class="ev" text-anchor="middle" fill="#059669">content_block_stop · index 1</text>
+  <line x1="515" y1="523" x2="206" y2="523" stroke="#059669" stroke-width="1.8" marker-end="url(#toClient)"/>
+  <text x="610" y="527" class="st">block 1 xong → content có 2 block</text>
+
+  <!-- 4. end -->
+  <text x="360" y="562" class="ev" text-anchor="middle" fill="#475569">message_delta</text>
+  <line x1="515" y1="570" x2="206" y2="570" stroke="#475569" stroke-width="1.8" marker-end="url(#toClient)"/>
+  <text x="610" y="560" class="st">stop_reason = "end_turn"</text>
+  <text x="610" y="576" class="st">usage.output_tokens = 1584 (cumulative; thinking 987)</text>
+
+  <text x="360" y="607" class="ev" text-anchor="middle" fill="#475569">message_stop</text>
+  <line x1="515" y1="615" x2="206" y2="615" stroke="#475569" stroke-width="1.8" marker-end="url(#toClient)"/>
+  <text x="610" y="619" class="st">Message hoàn chỉnh (= kết quả finalMessage())</text>
+
+  <!-- Footer notes -->
+  <line x1="15" y1="648" x2="995" y2="648" stroke="#cbd5e1"/>
+  <text x="20" y="670" class="note">• <tspan font-weight="600">index</tspan> của mỗi block = vị trí trong mảng content cuối cùng. Delta không cắt theo từ: "se" + "ating" = "seating".</text>
+  <text x="20" y="690" class="note">• <tspan font-weight="600">ping</tspan> có thể đến bất kỳ lúc nào. Event <tspan font-family="Consolas, Menlo, monospace">error</tspan> (vd. overloaded_error) có thể đến giữa stream dù HTTP status đã là 200.</text>
+  <text x="20" y="710" class="note">• Event type lạ (API thêm sau này) → bỏ qua, đừng throw. <tspan font-weight="600">usage</tspan> ở message_start chỉ là số tạm; số cuối nằm ở message_delta.</text>
+  <text x="20" y="730" class="note" fill="#64748b">Nguồn: platform.claude.com/docs/en/build-with-claude/streaming (truy cập 2026-12-02) + response thật của người học.</text>
+</svg>
