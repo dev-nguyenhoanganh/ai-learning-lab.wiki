@@ -60,9 +60,80 @@ Các trang viết theo domain D1 của đề thi trước khi wiki theo cấu tr
 | [Agent Patterns and Frameworks](Agent-Patterns-and-Frameworks) | [#29](https://github.com/dev-nguyenhoanganh/ai-learning-lab/issues/29) |
 | [Choosing an Agent Architecture and Runtime](Choosing-an-Agent-Architecture-and-Runtime) | [#35](https://github.com/dev-nguyenhoanganh/ai-learning-lab/issues/35) |
 
+## Ôn thi theo Exam Guide v1.1
+
+Bộ trang này đi theo đúng 8 domain và 24 skill của Exam Guide v1.1, mỗi skill một trang. Khác với các trang theo khóa học ở trên, mục tiêu ở đây là phủ đủ phạm vi thi: mỗi trang có phần **Bối cảnh** (skill kiểm tra gì), giải thích đã đối chiếu với tài liệu chính thức tại platform.claude.com và code.claude.com, mục **Mẹo đọc câu hỏi tình huống** (dự đoán ôn tập, không phải nội dung đề chính thức) và câu hỏi tự kiểm tra. Bản đồ chủ đề tham khảo thêm từ certsafari, nhưng không chép câu hỏi; chỗ nào nguồn ngoài khác docs thì trang theo docs.
+
+Trang theo khóa học và trang ôn thi có thể trùng ý. Khi hai bên khác nhau, ưu tiên trang ôn thi vì được đối chiếu với docs mới hơn (truy cập 2026-12-04).
+
+### D1. Agents and Workflows (17%) · [#34](https://github.com/dev-nguyenhoanganh/ai-learning-lab/issues/34)
+
+| Skill | Trang |
+|---|---|
+| D1.1 | [Choosing an Agent Architecture and Runtime](Choosing-an-Agent-Architecture-and-Runtime) (trang có sẵn, issue [#35](https://github.com/dev-nguyenhoanganh/ai-learning-lab/issues/35)) |
+| D1.2 | [Agent SDK Construction and Hooks](D1.2-Agent-SDK-Construction-and-Hooks) |
+| D1.3 | [Agent Pattern Diagnosis](D1.3-Agent-Pattern-Diagnosis) |
+
+### D2. Applications and Integration (20%) · [#82](https://github.com/dev-nguyenhoanganh/ai-learning-lab/issues/82)
+
+| Skill | Trang |
+|---|---|
+| D2.1 | [Messages API Mechanics](D2.1-Messages-API-Mechanics) |
+| D2.2 | [Application Boundary and Surface Behavior](D2.2-Application-Boundary-and-Surface-Behavior) |
+| D2.3 | [Configuration and SDLC Integration](D2.3-Configuration-and-SDLC-Integration) |
+| D2.4 | [Integration Resilience](D2.4-Integration-Resilience) |
+
+### D3. Claude Code (8%) · [#83](https://github.com/dev-nguyenhoanganh/ai-learning-lab/issues/83)
+
+| Skill | Trang |
+|---|---|
+| D3.1 | [Claude Code Operation](D3.1-Claude-Code-Operation) |
+| D3.2 | [Claude Code Customization and Extension](D3.2-Claude-Code-Customization-and-Extension) |
+
+### D4. Eval, Testing, and Debugging (10%) · [#84](https://github.com/dev-nguyenhoanganh/ai-learning-lab/issues/84)
+
+| Skill | Trang |
+|---|---|
+| D4.1 | [Evaluation Design](D4.1-Evaluation-Design) |
+| D4.2 | [Failure-Mode Diagnosis](D4.2-Failure-Mode-Diagnosis) |
+
+### D5. Model Selection and Optimization (12%) · [#85](https://github.com/dev-nguyenhoanganh/ai-learning-lab/issues/85)
+
+| Skill | Trang |
+|---|---|
+| D5.1 | [Generation Mechanics and Model Options](D5.1-Generation-Mechanics-and-Model-Options) |
+| D5.2 | [Model Tier Selection and Release Planning](D5.2-Model-Tier-Selection-and-Release-Planning) |
+| D5.3 | [Cost Diagnosis and Optimization](D5.3-Cost-Diagnosis-and-Optimization) |
+
+### D6. Prompt and Context Engineering (15%) · [#86](https://github.com/dev-nguyenhoanganh/ai-learning-lab/issues/86)
+
+| Skill | Trang |
+|---|---|
+| D6.1 | [Context Management for Long-Running Sessions](D6.1-Context-Management-for-Long-Running-Sessions) |
+| D6.2 | [Prompt Revision](D6.2-Prompt-Revision) |
+| D6.3 | [Structured Output and Defensive Parsing](D6.3-Structured-Output-and-Defensive-Parsing) |
+| D6.4 | [Grounding and Source Citation](D6.4-Grounding-and-Source-Citation) |
+
+### D7. Security and Safety (8%) · [#87](https://github.com/dev-nguyenhoanganh/ai-learning-lab/issues/87)
+
+| Skill | Trang |
+|---|---|
+| D7.1 | [Prompt Injection and Jailbreak Defense](D7.1-Prompt-Injection-and-Jailbreak-Defense) |
+| D7.2 | [Deterministic Guardrails and Least Privilege](D7.2-Deterministic-Guardrails-and-Least-Privilege) |
+| D7.3 | [API Key and Credential Handling](D7.3-API-Key-and-Credential-Handling) |
+
+### D8. Tools and MCP (10%) · [#88](https://github.com/dev-nguyenhoanganh/ai-learning-lab/issues/88)
+
+| Skill | Trang |
+|---|---|
+| D8.1 | [Tool Design and Response Shaping](D8.1-Tool-Design-and-Response-Shaping) |
+| D8.2 | [MCP Server Development and Integration](D8.2-MCP-Server-Development-and-Integration) |
+| D8.3 | [Capability Mechanism Selection](D8.3-Capability-Mechanism-Selection) |
+
 ## Quy ước
 
 - **Tên trang:** `<module>.<bài> <Tên bài>`, ví dụ `1.2 How LLMs Behave`. Orientation và Wrap-up nằm trong trang tổng quan của module.
+- **Tên trang ôn thi:** `D<domain>.<skill> <Tên skill>` theo Exam Guide, ví dụ `D2.1 Messages API Mechanics`. Ngoài các mục bên dưới, trang ôn thi có thêm **Bối cảnh** ở đầu và **Mẹo đọc câu hỏi tình huống** trước phần tự kiểm tra.
 - **Đầu trang:** không có H1 (wiki đã hiển thị tên trang). Link issue, module và knowledge note nằm ở phần **Nguồn** cuối trang.
 
 Trang bài học có cấu trúc giống nhau:
