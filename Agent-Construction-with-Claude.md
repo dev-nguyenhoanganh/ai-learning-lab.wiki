@@ -35,7 +35,7 @@ Các cách xây Claude agent khác nhau chủ yếu ở việc **ai viết và c
 | Lựa chọn | Ai chạy vòng lặp | Tool | Phù hợp khi |
 |---|---|---|---|
 | **Client SDK** | Bạn tự viết tool loop (hoặc dùng beta tool runner) | Bạn tự định nghĩa và thực thi | Cần kiểm soát chi tiết: custom loop, quy tắc dừng riêng, tự cắt tỉa context |
-| **Agent SDK** | Thư viện Python/TypeScript chạy Claude Code trong process của bạn | Có sẵn: Read, Edit, Bash, Grep...; kèm permissions, sessions, hooks, subagents, MCP | Muốn nhanh chóng đưa một coding agent vào dịch vụ của mình |
+| **Agent SDK** | Thư viện Python/TypeScript; SDK chạy Claude Code binary như một **tiến trình con** (subprocess) bên trong ứng dụng của bạn | Có sẵn: Read, Edit, Bash, Grep...; kèm permissions, sessions, hooks, subagents, MCP | Muốn nhanh chóng đưa một coding agent vào dịch vụ của mình |
 | **Claude Managed Agents** | Anthropic host harness, bạn cấu hình qua Claude API | Có sẵn: Bash, thao tác file, web search/fetch, MCP; kèm prompt caching và compaction | Task chạy dài (hàng phút, hàng giờ) mà không muốn tự quản lý sandbox, lớp chạy tool hay lưu phiên |
 | **Claude Code CLI** | Claude Code trong terminal | Có sẵn | Phát triển tương tác hoặc task làm một lần |
 
@@ -52,7 +52,7 @@ Quy tắc chọn: đi từ **ít hạ tầng nhất** mà vẫn đáp ứng yêu
 
 > **Analogy:** Agent giống một "class" cấu hình, Session là một "instance" đang chạy, Environment là "máy" chạy instance, Events là "log" giao tiếp hai chiều.
 
-**Lưu ý compliance (theo ghi chú khóa học, UNVERIFIED):** Managed Agents hỗ trợ task dài, session có trạng thái (stateful sessions) và chạy định kỳ qua scheduled deployments. Tuy nhiên, vì lịch sử phiên, trạng thái sandbox và output được lưu phía Anthropic, Managed Agents hiện **không đủ điều kiện cho Zero Data Retention (ZDR) hoặc HIPAA BAA**, dù vẫn xóa được session và file qua API.
+**Lưu ý compliance (đã đối chiếu docs 2026-12-04):** Managed Agents hỗ trợ task dài, session có trạng thái (stateful sessions) và chạy định kỳ qua scheduled deployments. Vì session là tài nguyên có trạng thái và transcript được lưu cho tới khi bạn xóa, trang API and data retention ghi Managed Agents **không đủ điều kiện ZDR** (cả Legacy ZDR lẫn EFS ZDR) và **không đủ điều kiện HIPAA**. Ngoại lệ duy nhất: **self-hosted Managed Agents** dưới Legacy ZDR, vì khi đó bạn tự lưu transcript.
 
 ## 3. Ba mô hình triển khai
 
@@ -152,7 +152,7 @@ Ví dụ: bạn muốn agent không bao giờ sửa file `.env`.
 | `Stop` | Lưu trạng thái khi agent dừng |
 | `SubagentStop` | Thu thập kết quả khi subagent kết thúc |
 
-Theo ghi chú khóa học, một số hook như `SessionStart`, `SessionEnd`, `PostCompact` chỉ có trong TypeScript SDK (UNVERIFIED, nên kiểm tra lại trong tài liệu SDK hiện tại).
+Docs Agent SDK hooks xác nhận một số event chỉ có ở TypeScript SDK, ví dụ `SessionStart`, `SessionEnd`, `PostCompact`, `StopFailure`, `PostToolBatch`, `TaskCompleted`, `InstructionsLoaded`. Trong Python, `SessionStart` và `SessionEnd` chỉ dùng được dưới dạng shell hook trong settings file. Chi tiết ở [D1.2](D1.2-Agent-SDK-Construction-and-Hooks).
 
 ### Ví dụ: bảo vệ file `.env`
 
@@ -177,7 +177,9 @@ const options = {
             if (filePath?.endsWith(".env")) {
               return {
                 hookSpecificOutput: {
+                  hookEventName: input.hook_event_name, // bắt buộc trong hookSpecificOutput
                   permissionDecision: "deny",
+                  permissionDecisionReason: "Không được sửa file .env",
                 },
               };
             }
@@ -208,14 +210,16 @@ Thay vì để một agent làm mọi thứ, bạn chia việc cho các agent ch
 
 ### Khai báo subagent
 
-Subagent được khai báo qua option `agents`, với 4 thuộc tính:
+Subagent được khai báo qua option `agents` (kiểu `AgentDefinition`). Hai thuộc tính bắt buộc là `description` và `prompt`; các thuộc tính hay dùng nhất:
 
-| Property | Vai trò |
-|---|---|
-| `description` | **Khi nào** orchestrator nên giao việc cho subagent này |
-| `prompt` | Subagent **phải làm gì** (hành vi, nhiệm vụ) |
-| `tools` | Subagent **được phép làm gì** (giới hạn tool) |
-| `model` | Có thể chọn model riêng cho subagent |
+| Property | Bắt buộc | Vai trò |
+|---|---|---|
+| `description` | Có | **Khi nào** orchestrator nên giao việc cho subagent này |
+| `prompt` | Có | System prompt: subagent **phải làm gì** (hành vi, nhiệm vụ) |
+| `tools` | Không | Subagent **được phép làm gì** (giới hạn tool). Liệt kê tool ở đây không có nghĩa là tool được tự duyệt. Bỏ trống thì kế thừa mọi tool dành cho subagent |
+| `model` | Không | Model riêng (alias như `'sonnet'`, `'inherit'`, hoặc model ID đầy đủ) |
+
+Ngoài ra docs còn liệt kê `disallowedTools`, `skills`, `memory`, `mcpServers`, `maxTurns`, `background`, `omitClaudeMd`, `effort`, `permissionMode` và vài trường khác. Bảng đầy đủ ở [D1.2](D1.2-Agent-SDK-Construction-and-Hooks) và docs [Subagents in the SDK](https://code.claude.com/docs/en/agent-sdk/subagents).
 
 Orchestrator gọi subagent qua tool `Agent`. Trong các phiên bản SDK cũ, tool này tên là `Task`.
 
@@ -286,4 +290,5 @@ Mô hình ứng dụng Agent SDK thực tế:
 - Ghi chú khóa học trong issue [#28](https://github.com/dev-nguyenhoanganh/ai-learning-lab/issues/28), dựa trên khóa CCDV-F (Anthropic Partner Academy).
 - Tài liệu chính thức nên đối chiếu: [Agent SDK overview](https://code.claude.com/docs/en/agent-sdk/overview), [Claude Managed Agents](https://platform.claude.com/docs).
 - Tài liệu bổ sung bên thứ ba (không phải nguồn chính thức): Certsafari, bài về Agent SDK build paths và query loop.
-- Truy cập: 2026-11-30. Chi tiết về ZDR/HIPAA, `/mnt/memory/`, hook chỉ có trong TypeScript SDK và tên các result subtype **chưa đối chiếu với tài liệu chính thức** (UNVERIFIED).
+- Cập nhật 2026-12-04 theo docs: [API and data retention](https://platform.claude.com/docs/en/build-with-claude/zero-data-retention) (ZDR, HIPAA và ngoại lệ self-hosted), [Agent SDK hooks](https://code.claude.com/docs/en/agent-sdk/hooks) (`hookEventName`, event chỉ có ở TypeScript), [Subagents in the SDK](https://code.claude.com/docs/en/agent-sdk/subagents) (`AgentDefinition`), [Agent SDK overview](https://code.claude.com/docs/en/agent-sdk/overview) (SDK chạy Claude Code như tiến trình con). Tên các result subtype khớp với docs (xem [D1.2](D1.2-Agent-SDK-Construction-and-Hooks)).
+- Truy cập: 2026-11-30; cập nhật 2026-12-04. Riêng `/mnt/memory/` vẫn **chưa đối chiếu với tài liệu chính thức** (UNVERIFIED).

@@ -248,7 +248,7 @@ Chỉ khi rơi vào một trong ba tình huống: **context pollution**, **paral
 | Muốn có sẵn loop, built-in tools, hooks, subagents, chạy trong hạ tầng của mình? | **Agent SDK** |
 | Task chạy dài, không muốn vận hành sandbox, session storage, event log? | **Claude Managed Agents** |
 | Dùng Managed Agents nhưng dữ liệu hoặc dịch vụ nội bộ không được ra ngoài mạng, hoặc cần audit riêng? | **Self-hosted sandbox** |
-| Có yêu cầu ZDR/HIPAA BAA? | Kiểm tra kỹ: theo ghi chú khóa học, Managed Agents hiện không đủ điều kiện (UNVERIFIED) |
+| Có yêu cầu ZDR/HIPAA BAA? | Managed Agents (bản Anthropic host) **không** đủ điều kiện ZDR hay HIPAA. Ngoại lệ: self-hosted Managed Agents dưới Legacy ZDR. Nếu không, cân nhắc Agent SDK hoặc Client SDK trong hạ tầng của bạn, và kiểm tra từng tính năng dùng tới trong bảng feature eligibility |
 
 Chi tiết từng runtime có ở [Agent Construction with Claude](Agent-Construction-with-Claude).
 
@@ -272,7 +272,7 @@ Chi tiết từng runtime có ở [Agent Construction with Claude](Agent-Constru
 1. Fixed workflow (prompt chaining): trích xuất → validate bằng code → ghi. Có thể chỉ cần một LLM call cho bước trích xuất. Không cần agent vì các bước đã biết trước và mức chịu lỗi thấp.
 2. Sectioning. Ba kiểm tra được định nghĩa sẵn trong code, không do LLM quyết định.
 3. Evaluator-optimizer, dùng checklist 12 tiêu chí làm tiêu chí đánh giá. Cần giới hạn số vòng và điều kiện dừng khi đạt đủ tiêu chí.
-4. Theo ghi chú khóa học, Managed Agents hiện không đủ điều kiện ZDR (cần kiểm chứng với tài liệu chính thức). Nên cân nhắc Agent SDK chạy trong hạ tầng của mình và tự xây phần chạy dài.
+4. Không chọn Managed Agents bản Anthropic host: theo trang API and data retention, nó không đủ điều kiện ZDR (session là tài nguyên có trạng thái, transcript lưu tới khi bạn xóa) và cũng không đủ điều kiện HIPAA. Hai hướng còn lại: self-hosted Managed Agents dưới Legacy ZDR (bạn tự lưu transcript), hoặc Agent SDK chạy trong hạ tầng của mình và tự xây phần chạy dài. Dù chọn hướng nào, vẫn phải kiểm tra từng tính năng và model có nằm trong diện ZDR không (ví dụ các model Fable yêu cầu lưu dữ liệu 30 ngày).
 
 </details>
 
@@ -281,4 +281,5 @@ Chi tiết từng runtime có ở [Agent Construction with Claude](Agent-Constru
 - Ghi chú khóa học trong issue [#35](https://github.com/dev-nguyenhoanganh/ai-learning-lab/issues/35), dựa trên khóa CCDV-F (Anthropic Partner Academy).
 - Anthropic, [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents): định nghĩa các workflow pattern.
 - Phạm vi thi chính thức: Exam Guide v1.1, xem `certification/claude-developer-foundations/exam-blueprint.md`.
-- Truy cập: 2026-11-30.
+- [API and data retention](https://platform.claude.com/docs/en/build-with-claude/zero-data-retention): Managed Agents không đủ điều kiện ZDR và HIPAA, ngoại lệ self-hosted dưới Legacy ZDR. Truy cập: 2026-12-04.
+- Truy cập: 2026-11-30; cập nhật 2026-12-04.

@@ -78,7 +78,21 @@ Mục tiêu bài học: resume một subagent trước đó qua các lần gọi
 
 Ý tưởng chung: mỗi lần `query()` tạo hoặc tiếp tục một session. Lưu ID lại thì lần gọi sau có thể tiếp tục đúng phiên đó, thay vì bắt đầu lại và mất toàn bộ context. Với subagent, cần thêm agent ID để chỉ định đúng subagent nào được tiếp tục.
 
-> **TBD:** tên option chính xác, nơi lấy session ID/agent ID trong message stream, và ví dụ code chưa được học. Cần đọc [tài liệu Agent SDK](https://code.claude.com/docs/en/agent-sdk/overview) (phần sessions và subagents) rồi bổ sung. Không suy đoán API ở đây.
+Docs [Subagents in the SDK](https://code.claude.com/docs/en/agent-sdk/subagents) (mục Resume subagents) mô tả ba bước:
+
+1. **Lấy session ID:** đọc `session_id` từ các message của lần `query()` đầu (ví dụ từ `ResultMessage`).
+2. **Lấy agent ID:** khi subagent xong, tool result của tool `Agent` có một text block chứa `agentId: <id>`. Parse giá trị đó. Hai agent dựng sẵn `Explore` và `Plan` có thể không ghi ID, nên khi cần resume hãy dùng custom agent hoặc `general-purpose`.
+3. **Resume session:** ở lần `query()` sau, truyền `resume: sessionId` trong options và nhắc agent ID trong prompt. Mỗi lần `query()` mặc định tạo session mới, nên phải resume đúng session thì mới truy cập được transcript của subagent. Nếu dùng custom agent, truyền cùng định nghĩa trong `agents` ở cả hai lần gọi.
+
+```ts
+// Lần 2: tiếp tục subagent đã chạy ở lần 1 (sessionId, agentId lấy từ lần 1)
+for await (const msg of query({
+  prompt: `Resume agent ${agentId} and list the top 3 most complex endpoints`,
+  options: { allowedTools: ["Read", "Grep", "Glob", "Agent"], agents: AGENTS, resume: sessionId },
+})) { /* ... */ }
+```
+
+Subagent được resume giữ toàn bộ lịch sử của nó, gồm tool call, kết quả và suy luận trước đó. Khi subagent dừng vì chạm `maxTurns`, output được đánh dấu partial để Claude biết việc chưa xong và có thể resume.
 
 Liên hệ đã biết: khi một run vượt `maxTurns`, bạn có thể lưu `session_id` và resume session đó với giới hạn mới (xem [Agent Construction with Claude](Agent-Construction-with-Claude#5-tool-permissions-giới-hạn-lượt-chạy-và-ngân-sách)).
 
@@ -126,6 +140,6 @@ Quy tắc chọn:
 
 - Mục tiêu bài học và key concept trong issue [#29](https://github.com/dev-nguyenhoanganh/ai-learning-lab/issues/29), dựa trên khóa CCDV-F (Anthropic Partner Academy).
 - Anthropic, [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents): khuyến nghị bắt đầu bằng gọi API trực tiếp và cảnh báo về lớp trừu tượng của framework.
-- [Agent SDK overview](https://code.claude.com/docs/en/agent-sdk/overview): cần đọc để hoàn thiện phần resume subagent.
+- [Subagents in the SDK](https://code.claude.com/docs/en/agent-sdk/subagents), mục Resume subagents: ba bước resume và ví dụ (đã đối chiếu 2026-12-04).
 - Phần memory file và context window, ví dụ explorer subagent: diễn giải của người học, kết hợp kiến thức từ các bài trước.
-- Truy cập: 2026-11-30.
+- Truy cập: 2026-11-30; cập nhật 2026-12-04.

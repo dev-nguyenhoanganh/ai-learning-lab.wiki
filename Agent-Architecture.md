@@ -83,7 +83,7 @@ Mỗi nấc tự chủ tăng thêm sẽ đổi **latency và chi phí** lấy **
 2. **Delegate**: khởi chạy subagent cho từng khía cạnh, thường chạy song song.
 3. **Synthesize**: tổng hợp kết quả.
 
-Mỗi subagent là một phiên LLM riêng biệt với **context riêng**. Trong các mô hình multi-agent, đây là mô hình có cơ chế điều phối đơn giản nhất, nên thường là điểm khởi đầu.
+Mỗi subagent là một phiên LLM riêng biệt với **context riêng**, bắt đầu từ context mới. Ngoại lệ là **fork**: subagent kiểu fork sao chép hội thoại hiện tại của agent cha thay vì bắt đầu mới (trong Agent SDK, Claude tạo fork bằng tool `Agent` với `subagent_type: "fork"`; chặn bằng deny rule `Agent(fork)`). Dù là fork hay không, tool call trung gian vẫn nằm trong subagent. Trong các mô hình multi-agent, đây là mô hình có cơ chế điều phối đơn giản nhất, nên thường là điểm khởi đầu.
 
 ### Thứ gì được truyền ngược lên?
 
@@ -175,4 +175,5 @@ Một số điểm cần nhớ:
 - Anthropic, [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents): phân loại workflow/agent và các pattern.
 - Anthropic, [How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system): LeadResearcher, CitationAgent, con số 90,2% và chi phí token.
 - Tài liệu bổ sung bên thứ ba (không phải nguồn chính thức): Certsafari, các bài về Agent SDK query loop và workflow patterns.
+- [Subagents in the SDK](https://code.claude.com/docs/en/agent-sdk/subagents): context mới và ngoại lệ fork. Truy cập: 2026-12-04.
 - Truy cập: 2026-11-30. Các con số trong bài lấy từ ghi chú khóa học và bài viết trên, **chưa đối chiếu lại nguyên văn** (UNVERIFIED).
