@@ -49,17 +49,6 @@ Package a build that works into one that survives reuse, review, and deployment 
 
 TBD: chưa có danh sách bài.
 
-### Chưa xếp module
-
-Các trang viết theo domain D1 của đề thi trước khi wiki theo cấu trúc khóa học. Sẽ được gộp vào **2.7 Agent Construction** khi học tới, rồi xoá.
-
-| Trang | Issue |
-|---|---|
-| [Agent Architecture](Agent-Architecture) | [#27](https://github.com/dev-nguyenhoanganh/ai-learning-lab/issues/27) |
-| [Agent Construction with Claude](Agent-Construction-with-Claude) | [#28](https://github.com/dev-nguyenhoanganh/ai-learning-lab/issues/28) |
-| [Agent Patterns and Frameworks](Agent-Patterns-and-Frameworks) | [#29](https://github.com/dev-nguyenhoanganh/ai-learning-lab/issues/29) |
-| [Choosing an Agent Architecture and Runtime](Choosing-an-Agent-Architecture-and-Runtime) | [#35](https://github.com/dev-nguyenhoanganh/ai-learning-lab/issues/35) |
-
 ## Ôn thi theo Exam Guide v1.1
 
 Bộ trang này đi theo đúng 8 domain và 24 skill của Exam Guide v1.1, mỗi skill một trang. Khác với các trang theo khóa học ở trên, mục tiêu ở đây là phủ đủ phạm vi thi: mỗi trang có phần **Bối cảnh** (skill kiểm tra gì), giải thích đã đối chiếu với tài liệu chính thức tại platform.claude.com và code.claude.com, mục **Mẹo đọc câu hỏi tình huống** (dự đoán ôn tập, không phải nội dung đề chính thức) và câu hỏi tự kiểm tra. Bản đồ chủ đề tham khảo thêm từ certsafari, nhưng không chép câu hỏi; chỗ nào nguồn ngoài khác docs thì trang theo docs.
@@ -70,7 +59,7 @@ Trang theo khóa học và trang ôn thi có thể trùng ý. Khi hai bên khác
 
 | Skill | Trang |
 |---|---|
-| D1.1 | [Choosing an Agent Architecture and Runtime](Choosing-an-Agent-Architecture-and-Runtime) (trang có sẵn, issue [#35](https://github.com/dev-nguyenhoanganh/ai-learning-lab/issues/35)) |
+| D1.1 | [Choosing an Agent Architecture and Runtime](D1.1-Choosing-an-Agent-Architecture-and-Runtime) (issue [#35](https://github.com/dev-nguyenhoanganh/ai-learning-lab/issues/35)) |
 | D1.2 | [Agent SDK Construction and Hooks](D1.2-Agent-SDK-Construction-and-Hooks) |
 | D1.3 | [Agent Pattern Diagnosis](D1.3-Agent-Pattern-Diagnosis) |
 

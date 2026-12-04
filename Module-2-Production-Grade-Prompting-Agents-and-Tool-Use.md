@@ -51,7 +51,7 @@ Sau module này, bạn có thể:
 | 2.10 Multimodal and Batch Ingestion | 8 | [#67](https://github.com/dev-nguyenhoanganh/ai-learning-lab/issues/67) | TBD |
 | 2.11 Module Wrap-up | | [#68](https://github.com/dev-nguyenhoanganh/ai-learning-lab/issues/68) | TBD |
 
-Bài 2.7 Agent Construction sẽ gộp nội dung từ các trang Agent cũ (xem nhóm "Chưa xếp module" trên [Home](Home)) khi học tới.
+Nội dung của các trang Agent cũ đã được gộp vào phần ôn thi [D1.1 Choosing an Agent Architecture and Runtime](D1.1-Choosing-an-Agent-Architecture-and-Runtime) và [D1.2 Agent SDK Construction and Hooks](D1.2-Agent-SDK-Construction-and-Hooks). Bài 2.7 Agent Construction sẽ dựa trên hai trang này khi học tới.
 
 ## 2.11 Module Wrap-up
 

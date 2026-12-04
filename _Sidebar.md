@@ -21,7 +21,7 @@
 
 **Ôn thi theo Exam Guide v1.1**
 - D1. Agents and Workflows
-  - [D1.1 Choosing an Agent Architecture and Runtime](Choosing-an-Agent-Architecture-and-Runtime)
+  - [D1.1 Choosing an Agent Architecture and Runtime](D1.1-Choosing-an-Agent-Architecture-and-Runtime)
   - [D1.2 Agent SDK Construction and Hooks](D1.2-Agent-SDK-Construction-and-Hooks)
   - [D1.3 Agent Pattern Diagnosis](D1.3-Agent-Pattern-Diagnosis)
 - D2. Applications and Integration
@@ -52,9 +52,3 @@
   - [D8.1 Tool Design and Response Shaping](D8.1-Tool-Design-and-Response-Shaping)
   - [D8.2 MCP Server Development and Integration](D8.2-MCP-Server-Development-and-Integration)
   - [D8.3 Capability Mechanism Selection](D8.3-Capability-Mechanism-Selection)
-
-**Chưa xếp module**
-- [Agent Architecture](Agent-Architecture)
-- [Agent Construction with Claude](Agent-Construction-with-Claude)
-- [Agent Patterns and Frameworks](Agent-Patterns-and-Frameworks)
-- [Choosing an Agent Architecture and Runtime](Choosing-an-Agent-Architecture-and-Runtime)
