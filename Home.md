@@ -2,6 +2,8 @@ Wiki này tổng hợp các bài học của khóa **Claude Developer Foundation
 
 > **Phạm vi thi chính thức:** chỉ lấy theo Exam Guide của Anthropic (v1.1). Wiki là tài liệu học, không phải nguồn xác định phạm vi thi. Xem `certification/claude-developer-foundations/exam-blueprint.md` trong repo.
 
+> **Bảng thuật ngữ:** gặp từ lạ thì tra ở [Glossary](Glossary). Mỗi thuật ngữ có định nghĩa ngắn bằng tiếng Việt và link tới mục giải thích chi tiết.
+
 ## Các module
 
 ### [Module 1: MSO Foundations](Module-1-MSO-Foundations)

@@ -1,5 +1,7 @@
 **[Home](Home)**
 
+**[Bảng thuật ngữ (Glossary)](Glossary)**
+
 **[Module 1: MSO Foundations](Module-1-MSO-Foundations)**
 - [1.2 How LLMs Behave](1.2-How-LLMs-Behave)
 - [1.3 Models & Reasoning](1.3-Models-and-Reasoning)
